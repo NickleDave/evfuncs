@@ -321,7 +321,7 @@ def smooth_data(rawsong, samp_freq, freq_cutoffs=(500, 10000), smooth_win=2):
     else:
         filtsong = bandpass_filtfilt(rawsong, samp_freq, freq_cutoffs)
 
-    squared_song = np.power(filtsong, 2)
+    squared_song = np.power(filtsong, 2, dtype=np.float64)
     len = np.round(samp_freq * smooth_win / 1000).astype(int)
     h = np.ones((len,)) / len
     smooth = np.convolve(squared_song, h)
